@@ -1,0 +1,26 @@
+# Dependabot: revisa las dependencias cada lunes y agrupa las actualizaciones
+# para no llenar el repo de PRs sueltos. Las de seguridad llegan en un solo PR
+# por ecosistema; las menores (minor/patch) también. Las mayores van aparte
+# porque pueden romper compatibilidad.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      seguridad:
+        applies-to: security-updates
+        patterns: ["*"]
+      menores:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
