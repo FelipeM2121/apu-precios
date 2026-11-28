@@ -32,7 +32,8 @@ export default function Sidebar({ data, allPartidas, selected, currency, ufValue
 
   const toggle = (set: Set<string>, key: string, setter: (s: Set<string>) => void) => {
     const n = new Set(set);
-    n.has(key) ? n.delete(key) : n.add(key);
+    if (n.has(key)) n.delete(key);
+    else n.add(key);
     setter(n);
   };
 
@@ -99,7 +100,7 @@ export default function Sidebar({ data, allPartidas, selected, currency, ufValue
       <div className="flex-1 overflow-y-auto py-2">
         {filtered ? (
           filtered.length === 0 ? (
-            <p className="px-5 py-4 text-xs" style={{ color: "var(--bp-light)" }}>Sin resultados para "{query}"</p>
+            <p className="px-5 py-4 text-xs" style={{ color: "var(--bp-light)" }}>Sin resultados para &quot;{query}&quot;</p>
           ) : (
             <div>
               <p className="px-5 py-2 text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--bp-light)" }}>
